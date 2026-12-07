@@ -1,0 +1,286 @@
+/* Strict Mistral.ai Brutalist Theme */
+/* RULES:
+   1. Absolutely NO rounded corners anywhere.
+   2. NO gradients (no linear-gradient, radial-gradient, etc.).
+   3. Buttons: stark solid black (#000000) with white text, instant hover inversion.
+   4. High-contrast mechanical borders (1px solid #000000 or #E2DFD8).
+   5. Technical typography: Neo-Grotesque sans + Monospace readouts.
+   6. Signature Mistral accent: #FF5B00.
+*/
+
+:root {
+  --bg-main: #FAF8F5;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: #F3EFEA;
+  --text-main: #000000;
+  --text-muted: #555555;
+  --text-dim: #888888;
+  --border-stark: #000000;
+  --border-subtle: #D8D4CC;
+  --border-light: #E8E5DD;
+  --accent-orange: #FF5B00;
+  --accent-orange-hover: #E04E00;
+  --accent-orange-bg: #FFF3EB;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+  background-image: none !important;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Button styles - all on black default */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #000000;
+  color: #FFFFFF;
+  border: 1px solid #000000;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: none; /* instant mechanical response */
+  user-select: none;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+.btn:active:not(:disabled) {
+  background-color: #333333;
+  color: #FFFFFF;
+}
+
+.btn:disabled {
+  background-color: #E8E5DD;
+  color: #999999;
+  border-color: #D8D4CC;
+  cursor: not-allowed;
+}
+
+/* Accent Button */
+.btn-accent {
+  background-color: var(--accent-orange);
+  color: #FFFFFF;
+  border: 1px solid var(--accent-orange);
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: #000000;
+  color: #FFFFFF;
+  border-color: #000000;
+}
+
+/* Outline / Inverted Button */
+.btn-outline {
+  background-color: transparent;
+  color: #000000;
+  border: 1px solid #000000;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+.btn-small {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+/* Structural Layouts */
+.mistral-grid {
+  display: grid;
+  border: 1px solid var(--border-stark);
+  background-color: var(--border-stark);
+  gap: 1px;
+}
+
+.mistral-panel {
+  background-color: var(--bg-card);
+  padding: 20px;
+  position: relative;
+}
+
+.mistral-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-stark);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.mistral-panel-title {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge-tag {
+  display: inline-block;
+  background-color: #000000;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-orange {
+  background-color: var(--accent-orange);
+  color: #FFFFFF;
+}
+
+.badge-outline {
+  background-color: transparent;
+  color: #000000;
+  border: 1px solid #000000;
+}
+
+/* Metric / Stat box */
+.stat-box {
+  border: 1px solid var(--border-stark);
+  padding: 10px 14px;
+  background-color: var(--bg-card);
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+
+/* Technical Data Matrix */
+.matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 2px;
+  background-color: var(--border-light);
+  border: 1px solid var(--border-stark);
+  padding: 2px;
+}
+
+.matrix-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  transition: none;
+  cursor: crosshair;
+}
+
+/* Pitch Slide / Step Box */
+.step-item {
+  border: 1px solid var(--border-stark);
+  background-color: var(--bg-card);
+  padding: 16px;
+  transition: none;
+}
+
+.step-item.active {
+  border-left: 6px solid var(--accent-orange);
+  background-color: #FFFFFF;
+}
+
+.step-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-orange);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.step-heading {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.step-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Canvas Container */
+.canvas-wrapper {
+  position: relative;
+  border: 1px solid var(--border-stark);
+  background-color: #FFFFFF;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Range input styled strictly without rounded thumbs */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #E2DFD8;
+  border: 1px solid #000000;
+  outline: none;
+  margin: 8px 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #000000;
+  border: 1px solid #000000;
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: #000000;
+  border: 1px solid #000000;
+  cursor: pointer;
+}

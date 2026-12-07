@@ -1,0 +1,14 @@
+Google DeepMind Genie 2, "Generating counterfactuals", first row. Excerpt re-encoded for scroll scrubbing from:
+https://deepmind.google/blog/genie-2-a-large-scale-foundation-world-model/
+https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/media/counterfactuals_1_3840x708.mp4
+
+Google DeepMind Genie 3, flight and environmental consistency excerpts:
+https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/
+https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/media/genie_exploring_locations_1_OUxxXpK.mp4
+https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/media/genie_environmental_consistency_1_iNVUBuv.mp4
+
+Ramp experiment footage from the user-supplied Meta video, “meta video.mp4”. The four panels have been cropped to remove the surrounding headers and page background, resized, and arranged into separate frame sheets for the possible and impossible sequences.
+
+Prediction-error data is calculated by scripts/score-video-jepa.py using Meta’s V-JEPA 2 ViT-L checkpoint. Each plotted pair is the impossible-minus-possible mean absolute feature error for matched wedge and no-wedge clips. Input size, sampling rate, target normalization, and loss follow the reference setup; the 16-frame window is shorter than the released model’s later 64-frame training schedule because the supplied clip is short.
+Checkpoint: https://dl.fbaipublicfiles.com/vjepa2/vitl.pt
+Model code: https://github.com/facebookresearch/vjepa2
