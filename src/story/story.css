@@ -1,7 +1,6 @@
 :root {
   color-scheme: dark;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
   --background: #0c0e12;
   --text: #f2efe8;
   --muted: #bac0c8;
@@ -39,7 +38,6 @@ a { color: inherit; }
 .hero-copy { width: min(100%, 1560px); margin-inline: auto; padding: 8vh var(--gutter) 12vh; }
 .hero h1 {
   width: 8ch;
-  font-family: var(--font-display);
   font-size: clamp(4.15rem, 8.7vw, 9.2rem);
   font-weight: 500;
   letter-spacing: -.065em;
@@ -206,7 +204,9 @@ a { color: inherit; }
 .chapter-title {
   width: min(100% - 2 * var(--gutter), 1130px);
   margin: 0 auto 1rem;
-  font: 500 clamp(2.05rem, 4.1vw, 4rem) / 1.06 var(--font-display);
+  font-size: clamp(2.05rem, 4.1vw, 4rem);
+  font-weight: 500;
+  line-height: 1.06;
   letter-spacing: -.035em;
   text-wrap: balance;
 }
@@ -252,18 +252,7 @@ a { color: inherit; }
 .genie-reels video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .jepa-diagram { background: #101820; border: 1px solid #7b9bb65c; border-radius: 12px; padding: clamp(9px, 2vw, 22px); }
-.jepa-tabs { display: flex; gap: 7px; padding-bottom: 12px; }
-.jepa-tabs button, .expectation-controls button {
-  min-height: 36px;
-  background: #17242e;
-  color: #dce7ec;
-  border: 1px solid #748a9c75;
-  border-radius: 6px;
-  padding: 6px 11px;
-  cursor: pointer;
-  font-size: .8rem;
-}
-.jepa-tabs button[aria-pressed='true'] { border-color: #a8d4e7; background: #223846; }
+.jepa-phase { color: #dce7ec; font-size: .8rem; padding-bottom: 12px; }
 .jepa-board {
   position: relative;
   height: clamp(260px, 48svh, 440px);
@@ -298,11 +287,10 @@ a { color: inherit; }
   text-align: center;
   border-radius: 7px;
   padding: 4px;
-  cursor: pointer;
 }
 .jepa-node.jepa-target { --node-tint: #e2afe0; background: #292538; }
 .jepa-node.jepa-loss { --node-tint: #ffc886; background: #352b26; }
-.jepa-node:hover, .jepa-node[aria-pressed='true'] {
+.jepa-node.is-active {
   border-color: var(--node-tint);
   box-shadow: 0 0 0 1px var(--node-tint), 0 0 18px color-mix(in srgb, var(--node-tint) 26%, transparent);
 }
@@ -318,14 +306,8 @@ a { color: inherit; }
 .jepa-detail strong { display: block; color: #dfecf3; margin-bottom: 3px; font-weight: 600; }
 .jepa-detail p { color: #aec0cc; }
 
-.expectation {
-  background: #101922;
-  border: 1px solid #7b9bb65c;
-  border-radius: 12px;
-  padding: clamp(10px, 2vw, 20px);
-}
-.expectation-content { display: grid; gap: 12px; }
-.expectation-plot { width: 100%; max-width: 550px; margin-inline: auto; }
+.expectation-content { display: grid; gap: 8px; }
+.expectation-plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.29%; }
 .expectation-frame {
   width: 100%;
   aspect-ratio: 1;
@@ -334,34 +316,18 @@ a { color: inherit; }
   background-color: #192835;
   border-radius: 6px;
 }
-.expectation-current { margin-top: 6px; display: flex; gap: 6px; justify-content: space-between; font-size: .79rem; }
-.expectation-current span { color: #acbec9; font-variant-numeric: tabular-nums; }
-.expectation-heading { margin: 0 0 6px 5%; color: #dbe8ee; font-size: .9rem; }
-.expectation-plot svg { display: block; width: 100%; height: auto; }
-.expectation-plot text { fill: #b7c8d4; font-family: var(--font-body); font-size: 13px; }
-.expectation-grid { stroke: #768ba068; vector-effect: non-scaling-stroke; stroke-width: 1; }
-.expectation-zero { stroke: #dbe8eec0; vector-effect: non-scaling-stroke; stroke-width: 1.25; }
-.expectation-line { fill: none; stroke-width: 2.1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-.expectation-line.possible { stroke: #a3def1; }
-.expectation-line.impossible { stroke: #efb180; }
-.expectation-pair { fill: none; stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-.expectation-pair.wedge { stroke: #a3def1; }
-.expectation-pair.clear { stroke: #efb180; }
-.expectation-cursor { stroke: #d5e3ec92; stroke-dasharray: 3 4; }
-.expectation-legend { display: flex; gap: 12px; margin: 5px 0 0 5%; font-size: .74rem; }
-.expectation-legend .possible { color: #a3def1; }
-.expectation-legend .impossible { color: #efb180; }
-.expectation-delta { margin: 4px 0 0 5%; color: #f4e7bd; font-size: .74rem; font-variant-numeric: tabular-nums; }
-.expectation-controls { display: flex; gap: 10px; align-items: center; padding-top: 10px; }
-.expectation-controls input { width: 100%; accent-color: #accce1; }
-.expectation-controls button { flex-shrink: 0; }
+.expectation-current { margin-top: 6px; font-size: .79rem; }
+.expectation-heading { color: #dbe8ee; font-size: .9rem; }
+.expectation-plots svg { display: block; width: 100%; height: auto; }
+.expectation-axis { fill: none; stroke: #768ba068; vector-effect: non-scaling-stroke; }
+.expectation-line { fill: none; stroke: currentColor; stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.expectation-cursor { stroke: #d5e3ec92; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.expectation-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (max-width: 760px) {
   .media-scene .sticky-illustration { height: min(61svh, 490px); }
   .media-scene .illustration-frame { height: 100%; }
   .jepa-board { height: clamp(210px, 34svh, 295px); }
   .jepa-detail { font-size: .76rem; min-height: 76px; }
-  .expectation-content { gap: 8px; }
   .expectation-heading, .expectation-current { font-size: .67rem; }
-  .expectation-legend { font-size: .65rem; }
 }

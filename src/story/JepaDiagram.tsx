@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { useScrollProgress } from './scrollProgress';
 
 type Node = { id: string; name: string; glyph: string; detail: string; column: number; row: number; tone?: 'target' | 'loss' };
@@ -39,23 +39,16 @@ function Glyph({ type }: { type: string }) {
 export function JepaDiagram() {
   const diagram = useRef<HTMLElement>(null);
   const p = useScrollProgress(diagram, .7);
-  const scrollMode = p >= .84 ? 'control' : 'training';
-  const [tab, setTab] = useState<'training' | 'control'>();
-  const [selected, setSelected] = useState<number>();
-  const mode = tab ?? scrollMode;
+  const mode = p >= .84 ? 'control' : 'training';
   const nodes = mode === 'training' ? training : control;
   const edges = mode === 'training' ? trainingEdges : controlEdges;
-  const active = selected ?? (mode === 'training'
+  const active = mode === 'training'
     ? Math.min(7, Math.floor(p * 9.55))
-    : Math.max(0, Math.min(7, Math.floor((p - .84) * 50))));
+    : Math.max(0, Math.min(7, Math.floor((p - .84) * 50)));
   const focus = nodes[active];
 
-  return <figure ref={diagram} className="jepa-diagram" aria-label="Interactive JEPA architecture">
-    <div className="jepa-tabs button-group" role="group" aria-label="Training or control">
-      <button type="button" aria-pressed={mode === 'training'} onClick={() => { setTab('training'); setSelected(0); }}>Pretraining</button>
-      <button type="button" aria-pressed={mode === 'control'} onClick={() => { setTab('control'); setSelected(0); }}>Action-conditioned</button>
-      {selected !== undefined && <button type="button" onClick={() => { setTab(undefined); setSelected(undefined); }}>Follow scroll</button>}
-    </div>
+  return <figure ref={diagram} className="jepa-diagram" aria-label="JEPA architecture">
+    <div className="jepa-phase">{mode === 'training' ? 'Pretraining' : 'Action-conditioned'}</div>
     <div className="jepa-board">
       <svg aria-hidden="true" className="jepa-edges" viewBox="0 0 100 100" preserveAspectRatio="none">
         <defs>
@@ -76,14 +69,13 @@ export function JepaDiagram() {
       </svg>
       {nodes.map((node, index) => {
         const [left, top] = coordinate(node);
-        return <button key={node.id} type="button"
-          className={'jepa-node ' + (node.tone ? 'jepa-' + node.tone : '')}
-          aria-pressed={index === active}
-          onClick={() => { setTab(mode); setSelected(index); }}
+        return <div key={node.id}
+          className={`jepa-node${node.tone ? ' jepa-' + node.tone : ''}${index === active ? ' is-active' : ''}`}
+          aria-current={index === active ? 'step' : undefined}
           style={{ left: left + '%', top: top + '%' }}>
           <Glyph type={node.glyph} />
           <span>{node.name}</span>
-        </button>;
+        </div>;
       })}
     </div>
     <figcaption className="jepa-detail"><strong>{focus.name}</strong><p>{focus.detail}</p></figcaption>
