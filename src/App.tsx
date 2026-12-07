@@ -58,12 +58,14 @@ export function App() {
 
       <StoryScene scene="window" name="A ball and three futures" description="A ball approaches a window. An open window lets it pass. A closed window sends it back or cracks." paragraphs={story.window} beats={[2, 2, 2]} />
 
-      <Chapter id="marble" name="A Room You Can Walk Through" className="feature cabin-section">
+      <Chapter id="marble" name="A Room You Can Walk Through" className="cabin-section">
         <div className="feature-intro"><Copy paragraphs={story.marble.slice(0, 1)} /></div>
         <div className="cabin-scroll-zone" data-scroll-scene>
-          <Suspense fallback={<div className="cabin-image"><Stage scene="doorway" description="A dark corridor." progress={0} /></div>}><Cabin /></Suspense>
+          <div className="cabin-stage">
+            <Suspense fallback={<div className="cabin-image"><Stage scene="doorway" description="A dark corridor." progress={0} /></div>}><Cabin /></Suspense>
+          </div>
+          <div className="cabin-copy"><Copy paragraphs={story.marble.slice(1)} /></div>
         </div>
-        <Copy paragraphs={story.marble.slice(1)} />
       </Chapter>
 
       <StoryScene scene="genie" name="A World That Changes as You Move" visual={<GenieFootage />} paragraphs={story.genie} beats={[1, 2, 1, 1, 3]} className="media-scene" />
