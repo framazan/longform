@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
 import { Stage } from './story/Stage';
+import { WordIntro } from './story/WordIntro';
 import type { Scene } from './story/draw';
 import { deck, story, title } from './story/copy';
 import { Expectation } from './story/Expectation';
@@ -48,13 +49,7 @@ function StoryScene({ scene, name, description, paragraphs, beats, className = '
 export function App() {
   return <main>
     <article aria-label={title}>
-      <header className="hero">
-        <div className="hero-art"><Stage scene="hero" description="An amber ball suspended just before a blue glass window." progress={0} /></div>
-        <div className="hero-copy">
-          <h1>{title}</h1>
-          <p>{deck}</p>
-        </div>
-      </header>
+      <WordIntro title={title} subtitle={deck} />
 
       <StoryScene scene="window" name="A ball and three futures" description="A ball approaches a window. An open window lets it pass. A closed window sends it back or cracks." paragraphs={story.window} beats={[2, 2, 2]} />
 
