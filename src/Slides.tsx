@@ -1,0 +1,58 @@
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
+import { Stage } from './story/Stage';
+import { GenieBoatFootage, GenieLaterFootage } from './story/GenieFootage';
+import { JepaDiagram } from './story/JepaDiagram';
+import { Expectation } from './story/Expectation';
+import { WordIntro } from './story/WordIntro';
+import { deck, title } from './story/copy';
+import './story/story.css';
+import './slides.css';
+
+const PushDemo = lazy(() => import('./story/PushDemo'));
+const Cabin = lazy(() => import('./story/Cabin'));
+
+type Slide = { id: string; visual: ReactNode; className?: string };
+
+export function Slides() {
+  const [current, setCurrent] = useState(0);
+  const slides: Slide[] = [
+    { id: 'title', className: 'slides-title-slide', visual: <WordIntro title={title} subtitle={deck} holdAtEnd showSubtitle={false} /> },
+    { id: 'room', className: 'slides-room', visual: <Suspense fallback={<div className="cabin-image" />}><Cabin /></Suspense> },
+    { id: 'river', visual: <GenieBoatFootage /> },
+    { id: 'genie-footage', className: 'slides-genie-footage', visual: <GenieLaterFootage slideMode /> },
+    { id: 'language', visual: <Stage scene="language" description="" /> },
+    { id: 'jepa', visual: <JepaDiagram /> },
+    { id: 'expectation', visual: <Expectation /> },
+    { id: 'push', visual: <Suspense fallback={<div className="push-board" />}><PushDemo /></Suspense> },
+  ];
+
+  const goTo = useCallback((index: number) => {
+    const next = Math.max(0, Math.min(slides.length - 1, index));
+    setCurrent(next);
+    window.scrollTo(0, 0);
+  }, [slides.length]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement || event.target instanceof HTMLTextAreaElement) return;
+      if (event.key === 'ArrowRight') { event.preventDefault(); goTo(current + 1); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(current - 1); }
+    };
+    addEventListener('keydown', onKeyDown);
+    return () => { removeEventListener('keydown', onKeyDown); };
+  }, [current, goTo]);
+
+  return <main className="slides-page">
+    <button className="slides-hit slides-hit-left" aria-label="Previous slide" onClick={() => goTo(current - 1)} disabled={current === 0} />
+    <button className="slides-hit slides-hit-right" aria-label="Next slide" onClick={() => goTo(current + 1)} disabled={current === slides.length - 1} />
+    {slides.map((slide, index) => index === current && <section key={slide.id} className={`slides-slide ${slide.className ?? ''}`} data-scroll-scene aria-label={`Slide ${index + 1}`}>
+      {slide.id === 'title' ? slide.visual : slide.id === 'room' ? <div className="slides-cabin-scroll cabin-scroll-zone" data-scroll-scene>
+        <div className="cabin-stage">{slide.visual}</div>
+      </div> : slide.id === 'genie-footage' ? <div className="slides-genie-flow">{slide.visual}</div> : <>
+        <div className="slides-sticky"><div className="slides-visual">{slide.visual}</div></div>
+        <div className="slides-scroll-space" aria-hidden="true" />
+      </>}
+    </section>)}
+  </main>;
+}

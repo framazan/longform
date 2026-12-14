@@ -79,13 +79,17 @@ export function GenieBoatFootage() {
   </figure>;
 }
 
-export function GenieLaterFootage() {
+export function GenieLaterFootage({ slideMode = false }: { slideMode?: boolean }) {
+  const stage = useRef<HTMLDivElement>(null);
   const flightStep = useRef<HTMLDivElement>(null);
   const painterStep = useRef<HTMLDivElement>(null);
-  const flightProgress = useScrollProgress(flightStep, .5, true);
-  const painterProgress = useScrollProgress(painterStep, .5, true);
+  const slideProgress = useScrollProgress(stage, .5);
+  const normalFlightProgress = useScrollProgress(flightStep, .5, true);
+  const normalPainterProgress = useScrollProgress(painterStep, .5, true);
+  const flightProgress = slideMode ? Math.min(1, slideProgress * 2) : normalFlightProgress;
+  const painterProgress = slideMode ? Math.max(0, Math.min(1, (slideProgress - .5) * 2)) : normalPainterProgress;
 
-  return <div className="genie-later-reels" aria-label="Genie glider and painter videos">
+  return <div ref={stage} className="genie-later-reels" aria-label="Genie glider and painter videos">
     <div ref={flightStep} className="genie-reel-step genie-glider">
       <div className="genie-single"><Reel name="flight" time={11.7 * flightProgress} active={flightProgress > 0 && flightProgress < 1} /></div>
     </div>

@@ -55,7 +55,7 @@ function createParticles(): Particle[] {
   });
 }
 
-export function WordIntro({ title, subtitle }: { title: string; subtitle: string }) {
+export function WordIntro({ title, subtitle, holdAtEnd = false, showSubtitle = true }: { title: string; subtitle: string; holdAtEnd?: boolean; showSubtitle?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const modelCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -158,7 +158,7 @@ export function WordIntro({ title, subtitle }: { title: string; subtitle: string
       const sectionProgress = reducedMotion.matches ? 1 : clamp(-rect.top / Math.max(1, rect.height - innerHeight));
       progress = reducedMotion.matches ? 1 : clamp(sectionProgress / .8);
       const reveal = smooth((progress - .42) / .3);
-      const exit = smooth((sectionProgress - .6) / .32);
+      const exit = holdAtEnd ? 0 : smooth((sectionProgress - .6) / .32);
       lockup!.style.transform = `translateY(${-exit * height * 0.8}px)`;
       const articleReveal = smooth((sectionProgress - .54) / .34);
       if (articleCopy) {
@@ -372,7 +372,7 @@ export function WordIntro({ title, subtitle }: { title: string; subtitle: string
           <span className="word-intro-first-line" aria-hidden="true">From Words</span>
           <span className="word-intro-second-line" ref={secondLineRef} aria-hidden="true">to W<span className="word-intro-earth-slot" ref={earthSlotRef}>o</span>rlds</span>
         </h1>
-        <p className="word-intro-subtitle" ref={subtitleRef}>{subtitle}</p>
+        {showSubtitle && <p className="word-intro-subtitle" ref={subtitleRef}>{subtitle}</p>}
       </div>
     </div>
   </section>;
