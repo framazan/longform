@@ -5,7 +5,7 @@ import { WordIntro } from './story/WordIntro';
 import type { Scene } from './story/draw';
 import { deck, story, title } from './story/copy';
 import { Expectation } from './story/Expectation';
-import { GenieFootage } from './story/GenieFootage';
+import { GenieBoatFootage, GenieLaterFootage } from './story/GenieFootage';
 import { JepaDiagram } from './story/JepaDiagram';
 import './story/story.css';
 
@@ -49,12 +49,30 @@ function StoryVideo() {
 
 function GenieScene() {
   return <Chapter id="genie" name="A World That Changes as You Move">
-    <section className="genie-section" data-scroll-scene>
-      <div className="genie-section-copy"><Copy paragraphs={story.genie.slice(0, 3)} /></div>
-      <div className="genie-section-footage"><GenieFootage /></div>
+    <section className="genie-section">
+      <div className="scroll-scene media-scene genie-intro-scene" data-scroll-scene>
+        <div className="sticky-illustration"><div className="illustration-frame"><GenieBoatFootage /></div></div>
+        <div className="beats">
+          {story.genie.slice(0, 2).map((paragraph, index) => <div className="beat" key={index}><Copy paragraphs={[paragraph]} /></div>)}
+        </div>
+      </div>
+      <div className="genie-section-copy genie-advanced-copy"><Copy paragraphs={[story.genie[2]]} /></div>
+      <div className="genie-section-footage" data-scroll-scene><GenieLaterFootage /></div>
       <div className="genie-section-copy genie-section-conclusion"><Copy paragraphs={[story.genie[3]]} /></div>
       <StoryVideo />
       <div className="genie-section-copy genie-section-afterword"><Copy paragraphs={[story.genie[4]]} /></div>
+    </section>
+  </Chapter>;
+}
+
+function SurpriseScene() {
+  return <Chapter id="surprise" name="The Bounce That Shouldn’t Happen">
+    <section className="surprise-section">
+      <div className="surprise-copy"><Copy paragraphs={story.surprise} /></div>
+      <div className="surprise-scroll" data-scroll-scene>
+        <div className="sticky-illustration"><div className="illustration-frame"><Expectation /></div></div>
+        <div className="surprise-scroll-space" aria-hidden="true" />
+      </div>
     </section>
   </Chapter>;
 }
@@ -120,21 +138,12 @@ export function App() {
 
       <GenieScene />
 
-      <StoryScene scene="language" name="Advice and Action" description="A cup approaches the edge. Three possible reaches lead to different contacts, and one gripper closes around the cup." paragraphs={story.language} beats={[1, 1, 1, 1]} />
-
-      <Chapter id="simulation" name="When a Simulator Is Enough" className="reading-section">
-        <Copy paragraphs={story.simulation} />
-      </Chapter>
-
-      <StoryScene scene="pool" name="What to Keep From a Picture" description="A pool shot freezes before contact. A grid highlights the ball positions and direction of motion. Two simplified views show the predicted and observed table states." paragraphs={story.pool} beats={[1, 1, 1]} />
+      <StoryScene scene="language" name="Advice and Action" description="A cup approaches the edge. Three possible reaches lead to different contacts, and one gripper closes around the cup." paragraphs={story.language.slice(0, 4)} beats={[1, 1, 1, 1]} />
+      <div className="reading-section"><Copy paragraphs={[story.language[4]]} /></div>
 
       <StoryScene scene="jepa" name="Inside a JEPA" visual={<JepaDiagram />} paragraphs={story.assembly} beats={[1, 1, 1, 1, 1]} className="technical-scene media-scene" />
 
-      <StoryScene scene="plan" name="Choosing a Move" description="Two possible strikes take the ball in different directions. The one toward a pocket is chosen and played." paragraphs={story.planning} beats={[1, 1]} />
-
-      <StoryScene scene="surprise" name="The Bounce That Shouldn’t Happen" visual={<Expectation />} paragraphs={story.surprise} beats={[1, 1, 1, 1, 1]} className="technical-scene media-scene" />
-
-      <Chapter id="street" name="Watching Before Acting" className="reading-section"><Copy paragraphs={story.driving} /></Chapter>
+      <SurpriseScene />
 
       <Chapter id="push" name="A Problem You Can Move" className="feature push-section">
         <Copy paragraphs={story.push.slice(0, 1)} />
@@ -142,13 +151,7 @@ export function App() {
         <Copy paragraphs={story.push.slice(1)} />
       </Chapter>
 
-      <StoryScene scene="robot" name="What AMI Labs Is Betting On" description="A gripper approaches a cup. Two dashed paths illustrate small errors growing over time." paragraphs={story.ami} beats={[1, 1, 2]} />
-
-      <Chapter id="evaluation" name="When the Setup Changes" className="reading-section">
-        <Copy paragraphs={story.evaluation} />
-      </Chapter>
-
-      <Chapter id="ending" name="The Forecast Is Only the Start" className="reading-section"><Copy paragraphs={story.ending} /></Chapter>
+      <Chapter id="street" name="Watching Before Acting" className="reading-section"><Copy paragraphs={story.driving} /></Chapter>
     </article>
   </main>;
 }

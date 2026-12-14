@@ -2,11 +2,11 @@ import { useEffect, useState, type RefObject } from 'react';
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
-export function useScrollProgress(ref: RefObject<HTMLElement>, still: number) {
+export function useScrollProgress(ref: RefObject<HTMLElement>, still: number, scrollThrough = false) {
   const [progress, setProgress] = useState(0);
   useEffect(() => {
     const stage = ref.current;
-    const section = stage?.closest<HTMLElement>('[data-scroll-scene]');
+    const section = scrollThrough ? stage : stage?.closest<HTMLElement>('[data-scroll-scene]');
     if (!stage || !section) return;
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
@@ -17,7 +17,9 @@ export function useScrollProgress(ref: RefObject<HTMLElement>, still: number) {
       if (!stage || !section) return;
       const { top, height } = section.getBoundingClientRect();
       const stickyHeight = stage.closest<HTMLElement>('.sticky-illustration')?.offsetHeight ?? innerHeight;
-      const value = preference.matches ? still : clamp((innerHeight * .16 - top) / Math.max(1, height - stickyHeight * .78));
+      const start = scrollThrough ? innerHeight : innerHeight * .16;
+      const range = scrollThrough ? height + innerHeight : height - stickyHeight * .78;
+      const value = preference.matches ? still : clamp((start - top) / Math.max(1, range));
       setProgress(Math.round(value * 500) / 500);
     }
 
@@ -43,7 +45,7 @@ export function useScrollProgress(ref: RefObject<HTMLElement>, still: number) {
       preference.removeEventListener('change', schedule);
       cancelAnimationFrame(frame);
     };
-  }, [ref, still]);
+  }, [ref, still, scrollThrough]);
   return progress;
 }
 

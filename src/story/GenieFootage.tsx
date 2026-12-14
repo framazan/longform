@@ -36,17 +36,12 @@ function Reel({ name, time, active, onFrame }: {
     poster={media + 'genie-' + name + '.webp'} />;
 }
 
-export function GenieFootage() {
+export function GenieBoatFootage() {
   const stage = useRef<HTMLElement>(null);
   const panels = useRef<Array<HTMLCanvasElement | null>>([]);
   const p = useScrollProgress(stage, .43);
-  const split = ease((p - .125) / .22);
-  const cutFlight = ease((p - .47) / .09);
-  const cutReturn = ease((p - .715) / .09);
-  const branchTime = 9.8 * ease((p - .14) / .32);
-  const flightTime = 11.7 * ease((p - .49) / .27);
-  const returnTime = 22.7 * ease((p - .73) / .27);
-  const active = p > 0;
+  const split = ease((p - .125) / .33);
+  const branchTime = 9.8 * ease((p - .14) / .48);
 
   function drawBranches(video: HTMLVideoElement) {
     panels.current.forEach((panel, index) => {
@@ -55,9 +50,9 @@ export function GenieFootage() {
     });
   }
 
-  return <figure ref={stage} className="footage-card" aria-label="Recorded Genie 2 river runs and Genie 3 flight and persistence demonstrations">
+  return <figure ref={stage} className="footage-card" aria-label="Genie river runs showing different paths from the same starting image">
     <div className="genie-reels">
-      <div className="genie-layer" style={{ opacity: 1 - cutFlight }} aria-hidden={cutFlight === 1}>
+      <div className="genie-layer">
         <div className="genie-branch-comparison">
           <div className="genie-branch-panels">
             {branchStarts.map((start, index) => {
@@ -77,19 +72,25 @@ export function GenieFootage() {
               </div>;
             })}
           </div>
-          <Reel name="branches" time={branchTime} active={active && p <= .58} onFrame={drawBranches} />
-        </div>
-      </div>
-      <div className="genie-layer" style={{ opacity: cutFlight * (1 - cutReturn) }}>
-        <div className="genie-single" style={{ transform: 'scale(' + (1 + .13 * ease((p - .51) / .21)) + ')' }}>
-          <Reel name="flight" time={flightTime} active={p > .35 && p < .85} />
-        </div>
-      </div>
-      <div className="genie-layer" style={{ opacity: cutReturn }}>
-        <div className="genie-single" style={{ transform: 'scale(' + (1 + .15 * ease((p - .87) / .13)) + ')' }}>
-          <Reel name="revisit" time={returnTime} active={p > .60} />
+          <Reel name="branches" time={branchTime} active={p > 0} onFrame={drawBranches} />
         </div>
       </div>
     </div>
   </figure>;
+}
+
+export function GenieLaterFootage() {
+  const flightStep = useRef<HTMLDivElement>(null);
+  const painterStep = useRef<HTMLDivElement>(null);
+  const flightProgress = useScrollProgress(flightStep, .5, true);
+  const painterProgress = useScrollProgress(painterStep, .5, true);
+
+  return <div className="genie-later-reels" aria-label="Genie glider and painter videos">
+    <div ref={flightStep} className="genie-reel-step genie-glider">
+      <div className="genie-single"><Reel name="flight" time={11.7 * flightProgress} active={flightProgress > 0 && flightProgress < 1} /></div>
+    </div>
+    <div ref={painterStep} className="genie-reel-step genie-painter">
+      <div className="genie-single"><Reel name="revisit" time={22.7 * painterProgress} active={painterProgress > 0 && painterProgress < 1} /></div>
+    </div>
+  </div>;
 }

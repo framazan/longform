@@ -68,20 +68,6 @@ export function Expectation() {
 
   return <figure ref={stage} className="expectation" aria-label="Meta ramp experiments with measured V-JEPA 2 feature prediction error">
     <div className="expectation-content">
-      <div className="expectation-film">
-        <div className="expectation-frame" role="img"
-          aria-label={impossible ? 'Two impossible ramp events, with a wedge on the left and without one on the right.' : 'Two possible ramp events, with a wedge on the left and without one on the right.'}
-          style={{
-            aspectRatio: sheet.aspect,
-            backgroundImage: nearby ? 'url(' + media + 'meta-' + name + '.webp)' : undefined,
-            backgroundSize: (sheet.columns * 100) + '% ' + (sheet.rows * 100) + '%',
-            backgroundPosition: (frame % sheet.columns * 100 / (sheet.columns - 1)) + '% ' +
-              (Math.floor(frame / sheet.columns) * 100 / (sheet.rows - 1)) + '%',
-          }} />
-        <div className="expectation-current" style={{ color: colors[name] }}>
-          {impossible ? 'Impossible events' : 'Possible events'}
-        </div>
-      </div>
       <div>
         <div className="expectation-heading">error</div>
         <div className="expectation-plots">
@@ -103,6 +89,17 @@ export function Expectation() {
           })}
         </div>
         <span className="expectation-status" role="status">{unavailable ? 'Prediction scores could not load.' : ''}</span>
+      </div>
+      <div className="expectation-film">
+        <div className="expectation-frame" role="img"
+          aria-label={impossible ? 'Two impossible ramp events, with a wedge on the left and without one on the right.' : 'Two possible ramp events, with a wedge on the left and without one on the right.'}
+          style={{
+            aspectRatio: sheet.aspect,
+            backgroundImage: nearby ? 'url(' + media + 'meta-' + name + '.webp)' : undefined,
+            backgroundSize: (sheet.columns * 100) + '% ' + (sheet.rows * 100) + '%',
+            backgroundPosition: (frame % sheet.columns * 100 / (sheet.columns - 1)) + '% ' +
+              (Math.floor(frame / sheet.columns) * 100 / (sheet.rows - 1)) + '%',
+          }} />
       </div>
     </div>
   </figure>;

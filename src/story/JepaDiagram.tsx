@@ -4,14 +4,14 @@ import { useScrollProgress } from './scrollProgress';
 type Node = { id: string; name: string; glyph: string; detail: string; column: number; row: number; tone?: 'target' | 'loss' };
 
 const training: Node[] = [
-  { id: 'clip', name: 'Video clip', glyph: 'clip', column: 2, row: 1, detail: 'The input is sampled in space and time. V-JEPA 2 uses tubelets with a two-frame depth and a 16 × 16 pixel footprint.' },
-  { id: 'mask', name: 'Visible tubelets', glyph: 'mask', column: 1, row: 2, detail: 'Blocks of tubelets are withheld from the context branch. Their positions remain known.' },
-  { id: 'full', name: 'Full clip', glyph: 'clip', column: 3, row: 2, tone: 'target', detail: 'The target branch sees all tubelets, including the regions masked from the context encoder.' },
-  { id: 'context', name: 'Context encoder', glyph: 'encoder', column: 1, row: 3, detail: 'A vision transformer maps the visible tubelets to feature vectors. Attention connects information across time and space.' },
-  { id: 'target', name: 'Target encoder', glyph: 'encoder', column: 3, row: 3, tone: 'target', detail: 'A slowly updated copy of the context encoder turns the full clip into target features. The loss has no direct gradient into this branch.' },
-  { id: 'predictor', name: 'Predictor', glyph: 'predict', column: 1, row: 4, detail: 'The predictor receives visible embeddings and learned tokens marking missing positions. It estimates the feature vectors at those positions.' },
-  { id: 'targets', name: 'Target features', glyph: 'target', column: 3, row: 4, tone: 'target', detail: 'Only the teacher’s vectors at the hidden positions are kept for the loss. They have the same shape as the predicted features.' },
-  { id: 'loss', name: 'Feature loss', glyph: 'loss', column: 2, row: 5, tone: 'loss', detail: 'The loss measures absolute differences between the predicted and target vectors. Gradients update the predictor and context encoder. A moving average then updates the target encoder.' },
+  { id: 'clip', name: 'Video clip', glyph: 'clip', column: 2, row: 1, detail: 'The video is divided into small segments. Each segment is converted into features that represent its contents and arrangement.' },
+  { id: 'mask', name: 'Visible segments', glyph: 'mask', column: 1, row: 2, detail: 'The context path sees only selected portions of the video. The hidden portions remain marked as missing.' },
+  { id: 'full', name: 'Complete video', glyph: 'clip', column: 3, row: 2, tone: 'target', detail: 'The target path sees the complete video, including segments hidden from the context path.' },
+  { id: 'context', name: 'Context encoder', glyph: 'encoder', column: 1, row: 3, detail: 'This encoder converts the visible video segments into features.' },
+  { id: 'target', name: 'Target encoder', glyph: 'encoder', column: 3, row: 3, tone: 'target', detail: 'This encoder converts the complete video into the reference features used to check the prediction.' },
+  { id: 'predictor', name: 'Predictor', glyph: 'predict', column: 1, row: 4, detail: 'Using the visible features, the predictor estimates the features of the hidden segments.' },
+  { id: 'targets', name: 'Video features', glyph: 'target', column: 3, row: 4, tone: 'target', detail: 'The target encoder supplies the reference features for the segments the context path could not see.' },
+  { id: 'loss', name: 'Compare features', glyph: 'loss', column: 2, row: 5, tone: 'loss', detail: 'Comparing predicted and reference features gives the model a learning signal. Repeating this process helps it learn how scenes change.' },
 ];
 
 const control: Node[] = [
@@ -43,7 +43,7 @@ export function JepaDiagram() {
   const nodes = mode === 'training' ? training : control;
   const edges = mode === 'training' ? trainingEdges : controlEdges;
   const active = mode === 'training'
-    ? Math.min(7, Math.floor(p * 9.55))
+    ? Math.min(7, Math.floor((p / .84) * 8))
     : Math.max(0, Math.min(7, Math.floor((p - .84) * 50)));
   const focus = nodes[active];
 
