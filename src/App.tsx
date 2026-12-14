@@ -19,8 +19,21 @@ function Copy({ paragraphs }: { paragraphs: string[] }) {
 function Chapter({ id, name, children, className = '' }: {
   id: string; name: string; children: ReactNode; className?: string;
 }) {
-  return <section className={'chapter ' + className} aria-labelledby={id}>
-    <h2 id={id} className="chapter-title">{name}</h2>
+  const chapterHeadings: Record<string, string> = {
+    marble: 'Generating Worlds',
+    language: 'Understanding Physical Change',
+    jepa: 'Learning to Predict the Future',
+    surprise: 'The Measure of Physical Intelligence',
+  };
+  const heading = chapterHeadings[id];
+
+  return <section
+    id={id}
+    className={'chapter ' + className}
+    aria-labelledby={heading ? `${id}-title` : undefined}
+    aria-label={heading ? undefined : name}
+  >
+    {heading && <h2 id={`${id}-title`} className="chapter-title">{heading}</h2>}
     {children}
   </section>;
 }
@@ -50,8 +63,7 @@ export function App() {
   return <main>
     <article aria-label={title}>
       <WordIntro title={title} subtitle={deck} />
-
-      <StoryScene scene="window" name="A ball and three futures" description="A ball approaches a window. An open window lets it pass. A closed window sends it back or cracks." paragraphs={story.window} beats={[2, 2, 2]} />
+      <header className="reading-section intro-copy"><Copy paragraphs={story.window} /></header>
 
       <Chapter id="marble" name="A Room You Can Walk Through" className="cabin-section">
         <div className="feature-intro"><Copy paragraphs={story.marble.slice(0, 1)} /></div>
@@ -63,23 +75,23 @@ export function App() {
         </div>
       </Chapter>
 
-      <StoryScene scene="genie" name="A World That Changes as You Move" visual={<GenieFootage />} paragraphs={story.genie} beats={[1, 2, 1, 1, 3]} className="media-scene" />
+      <StoryScene scene="genie" name="A World That Changes as You Move" visual={<GenieFootage />} paragraphs={story.genie} beats={[1, 1, 1, 1, 2]} className="media-scene" />
 
-      <StoryScene scene="language" name="Advice and Action" description="A cup approaches the edge. Three possible reaches lead to different contacts, and one gripper closes around the cup." paragraphs={story.language} beats={[2, 2, 2, 2]} />
+      <StoryScene scene="language" name="Advice and Action" description="A cup approaches the edge. Three possible reaches lead to different contacts, and one gripper closes around the cup." paragraphs={story.language} beats={[1, 1, 1, 1]} />
 
       <Chapter id="simulation" name="When a Simulator Is Enough" className="reading-section">
         <Copy paragraphs={story.simulation} />
       </Chapter>
 
-      <StoryScene scene="pool" name="What to Keep From a Picture" description="A pool shot freezes before contact. A grid highlights the ball positions and direction of motion. Two simplified views show the predicted and observed table states." paragraphs={story.pool} beats={[1, 1, 2]} />
+      <StoryScene scene="pool" name="What to Keep From a Picture" description="A pool shot freezes before contact. A grid highlights the ball positions and direction of motion. Two simplified views show the predicted and observed table states." paragraphs={story.pool} beats={[1, 1, 1]} />
 
-      <StoryScene scene="jepa" name="Inside a JEPA" visual={<JepaDiagram />} paragraphs={story.assembly} beats={[1, 1, 1, 1, 1, 2, 2]} className="technical-scene media-scene" />
+      <StoryScene scene="jepa" name="Inside a JEPA" visual={<JepaDiagram />} paragraphs={story.assembly} beats={[1, 1, 1, 1, 1]} className="technical-scene media-scene" />
 
-      <StoryScene scene="plan" name="Choosing a Move" description="Two possible strikes take the ball in different directions. The one toward a pocket is chosen and played." paragraphs={story.planning} beats={[1, 1, 2]} />
+      <StoryScene scene="plan" name="Choosing a Move" description="Two possible strikes take the ball in different directions. The one toward a pocket is chosen and played." paragraphs={story.planning} beats={[1, 1]} />
 
-      <StoryScene scene="surprise" name="The Bounce That Shouldn’t Happen" visual={<Expectation />} paragraphs={story.surprise} beats={[1, 1, 1, 1, 3]} className="technical-scene media-scene" />
+      <StoryScene scene="surprise" name="The Bounce That Shouldn’t Happen" visual={<Expectation />} paragraphs={story.surprise} beats={[1, 1, 1, 1, 1]} className="technical-scene media-scene" />
 
-      <StoryScene scene="street" name="Watching Before Acting" description="A cyclist disappears behind a parked van and reappears on the other side, illustrating a temporary occlusion." paragraphs={story.driving} beats={[1, 1, 2]} />
+      <Chapter id="street" name="Watching Before Acting" className="reading-section"><Copy paragraphs={story.driving} /></Chapter>
 
       <Chapter id="push" name="A Problem You Can Move" className="feature push-section">
         <Copy paragraphs={story.push.slice(0, 1)} />
@@ -87,16 +99,13 @@ export function App() {
         <Copy paragraphs={story.push.slice(1)} />
       </Chapter>
 
-      <StoryScene scene="robot" name="What AMI Labs Is Betting On" description="A gripper approaches a cup. Two dashed paths illustrate small errors growing over time." paragraphs={story.ami} beats={[2, 2, 3]} />
+      <StoryScene scene="robot" name="What AMI Labs Is Betting On" description="A gripper approaches a cup. Two dashed paths illustrate small errors growing over time." paragraphs={story.ami} beats={[1, 1, 2]} />
 
       <Chapter id="evaluation" name="When the Setup Changes" className="reading-section">
         <Copy paragraphs={story.evaluation} />
       </Chapter>
 
-      <section className="ending" data-scroll-scene aria-label="Return to the window">
-        <div className="ending-art"><Stage scene="ending" description="The ball passes through the already open window." /></div>
-        <Copy paragraphs={story.ending} />
-      </section>
+      <Chapter id="ending" name="The Forecast Is Only the Start" className="reading-section"><Copy paragraphs={story.ending} /></Chapter>
     </article>
   </main>;
 }
