@@ -29,7 +29,8 @@
 .slides-genie-footage .genie-single { max-height: 74svh; }
 .slides-slide:has(.jepa-diagram) .slides-visual { width: min(100%, 1050px); }
 .slides-slide:has(.expectation) .slides-visual { width: min(100%, 1240px); }
-.slides-slide:has(.push-board) .slides-visual { width: min(100%, 1100px); }
+.slides-slide:has(.push-board) .slides-sticky { padding: 2svh 5vw; }
+.slides-slide:has(.push-board) .slides-visual { width: min(100%, 900px); height: auto; }
 .slides-slide:has(.push-board) { height: 100svh; min-height: 100svh; }
 .slides-slide:has(.push-board) .slides-scroll-space { display: none; }
 .slides-visual .jepa-detail { display: none; }
