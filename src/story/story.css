@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --background: #0c0e12;
+  --background: #030405;
   --text: #f2efe8;
   --muted: #bac0c8;
   --accent: #e3b36a;
@@ -20,16 +20,16 @@ button, select { font: inherit; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid #b7dff2; outline-offset: 4px; }
 
-.word-intro { height: 245svh; position: relative; background: #030405; }
-.word-intro-sticky { position: sticky; top: 0; height: 100svh; min-height: 560px; display: grid; place-items: center; overflow: hidden; }
+.word-intro { height: 220svh; position: relative; background: var(--background); }
+.word-intro-sticky { position: sticky; top: 0; height: 100svh; min-height: 560px; display: grid; place-items: center; overflow: hidden; background: var(--background); }
 .word-intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
 .word-intro-model { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
-.word-intro-copy { position: relative; z-index: 1; width: min(100% - 36px, 1500px); text-align: center; pointer-events: none; }
-.word-intro-title { position: relative; margin: 0; font-size: clamp(4.5rem, 13vw, 13rem); font-weight: 500; letter-spacing: -.075em; line-height: .95; }
+.word-intro-copy { position: relative; z-index: 1; width: min(100% - 36px, 1720px); text-align: center; pointer-events: none; }
+.word-intro-title { position: relative; margin: 0; font-size: clamp(4.5rem, 10.5vw, 11.5rem); font-weight: 500; letter-spacing: -.055em; line-height: .92; }
 .word-intro-first-line { display: block; white-space: nowrap; }
 .word-intro-second-line { display: block; max-height: 0; overflow: hidden; opacity: 0; white-space: nowrap; }
 .word-intro-earth-slot { display: inline-block; width: .62em; color: transparent; }
-.word-intro-subtitle { max-width: 42rem; margin: clamp(20px, 3vh, 34px) auto 0; color: #bec3cb; font-size: clamp(1rem, 1.4vw, 1.22rem); line-height: 1.62; }
+.word-intro-subtitle { max-width: 46rem; margin: clamp(18px, 2.4vh, 28px) auto 0; color: #bec3cb; font-size: clamp(1rem, 1.25vw, 1.18rem); line-height: 1.55; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .stage-canvas { width: 100%; height: 100%; display: block; }
 
@@ -62,7 +62,7 @@ a { color: inherit; }
 .beat:last-child { min-height: 80svh; }
 .short-scene .beat { min-height: 58svh; }
 .short-scene { margin-block: 4svh; }
-.copy { width: min(100%, 62ch); margin-inline: auto; font-size: clamp(1.05rem, 1.35vw, 1.28rem); line-height: 1.7; letter-spacing: -.015em; text-align: left; }
+.copy { width: min(100%, 62ch); margin-inline: auto; font-size: clamp(1.05rem, 1.35vw, 1.28rem); line-height: 1.7; letter-spacing: -.015em; text-align: justify; text-justify: inter-word; }
 .copy p + p { margin-top: 1.25em; }
 
 .feature {
@@ -183,10 +183,10 @@ a { color: inherit; }
 .ending .copy { margin-inline: auto; }
 
 @media (max-width: 760px) {
-  .word-intro { height: 210svh; }
+  .word-intro { height: 190svh; }
   .word-intro-sticky { min-height: 470px; }
   .word-intro-copy { width: calc(100% - 28px); }
-  .word-intro-title { font-size: clamp(3.45rem, 13.4vw, 7.2rem); letter-spacing: -.08em; }
+  .word-intro-title { font-size: clamp(3.2rem, 12vw, 6.4rem); letter-spacing: -.06em; line-height: .94; }
   .word-intro-subtitle { max-width: 34rem; font-size: 1rem; }
   .scroll-scene {
     display: block;
@@ -235,6 +235,18 @@ a { color: inherit; }
 .feature.chapter { margin-block: 0; padding-block: 8svh 13svh; }
 .feature .chapter-title, .reading-section .chapter-title { width: min(100% - 2 * var(--gutter), 64rem); margin: 0 auto clamp(1.6rem, 3.2vh, 2.6rem); }
 .reading-section { padding: clamp(25px, 7svh, 84px) var(--gutter); }
+.intro-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -100svh;
+  padding-top: clamp(1.56px, .4375svh, 5.25px);
+}
+.intro-copy .copy {
+  width: min(62ch, calc(100vw - 2 * var(--gutter)));
+  margin-inline: 0;
+  text-align: justify;
+}
 .reading-section .copy { margin-inline: auto; }
 .reading-section .copy p + p, .feature .copy p + p, .ending .copy p + p { margin-top: 1.4em; }
 .technical-scene .illustration-frame { height: min(82svh, 780px); }
@@ -257,6 +269,22 @@ a { color: inherit; }
 .media-scene .illustration-frame { display: grid; align-items: center; overflow: visible; }
 .footage-card, .jepa-diagram, .expectation { width: 100%; color: var(--text); }
 .technical-credit { color: #a8b7c5; font-size: .76rem; line-height: 1.4; margin-top: 10px; }
+.story-video-wrap { position: relative; width: min(100%, 760px); margin: 1.5rem auto 0; }
+.story-video { display: block; width: 100%; height: auto; border-radius: 8px; cursor: pointer; }
+.story-video-play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 8px; background: #0002; cursor: pointer; }
+.story-video-play span { width: 0; height: 0; margin-left: 8px; border-top: 18px solid transparent; border-bottom: 18px solid transparent; border-left: 27px solid white; filter: drop-shadow(0 1px 4px #0009); }
+.genie-section { padding-block: 2svh 8svh; }
+.genie-section-copy { padding-inline: var(--gutter); }
+.genie-section-footage { width: min(calc(100% - var(--gutter) - var(--gutter)), 1280px); margin: clamp(24px, 5svh, 64px) auto clamp(42px, 8svh, 100px); }
+.genie-section-footage .genie-reels { height: auto; aspect-ratio: 16 / 9; }
+.genie-section-footage .genie-branch-comparison { width: min(80%, 43svh, 440px); }
+.genie-section-conclusion .copy { text-align: left; }
+.genie-section-conclusion { margin-bottom: clamp(28px, 5svh, 64px); }
+.genie-demo-video-wrap { width: 100vw; max-width: none; margin: 0 0 0 calc(50% - 50vw); }
+.genie-demo-video-wrap .story-video { border-radius: 0; }
+.genie-demo-video-wrap .story-video-play { border-radius: 0; }
+.genie-demo-video-wrap .story-video-play span { border-top-width: 26px; border-bottom-width: 26px; border-left-width: 39px; }
+.genie-section-afterword { margin-top: clamp(48px, 9svh, 110px); }
 .genie-reels {
   height: min(82svh, 840px);
   position: relative;

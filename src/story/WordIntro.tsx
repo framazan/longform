@@ -71,6 +71,7 @@ export function WordIntro({ title, subtitle }: { title: string; subtitle: string
     const lockup = lockupRef.current;
     const secondLine = secondLineRef.current;
     if (!section || !canvas || !modelCanvas || !lockup || !secondLine) return;
+    const articleCopy = section.nextElementSibling instanceof HTMLElement ? section.nextElementSibling : null;
     const ctx = canvas.getContext('2d', { alpha: false });
     if (!ctx) return;
 
@@ -154,8 +155,16 @@ export function WordIntro({ title, subtitle }: { title: string; subtitle: string
 
     function updateProgress() {
       const rect = section!.getBoundingClientRect();
-      progress = reducedMotion.matches ? 1 : clamp(-rect.top / Math.max(1, rect.height - innerHeight));
+      const sectionProgress = reducedMotion.matches ? 1 : clamp(-rect.top / Math.max(1, rect.height - innerHeight));
+      progress = reducedMotion.matches ? 1 : clamp(sectionProgress / .8);
       const reveal = smooth((progress - .42) / .3);
+      const exit = smooth((sectionProgress - .6) / .32);
+      lockup!.style.transform = `translateY(${-exit * height * 0.8}px)`;
+      const articleReveal = smooth((sectionProgress - .54) / .34);
+      if (articleCopy) {
+        articleCopy.style.transform = `translateY(${(1 - articleReveal) * height * .57}px)`;
+        articleCopy.style.opacity = '1';
+      }
       const lineHeight = lockup!.querySelector<HTMLElement>('.word-intro-first-line')?.getBoundingClientRect().height ?? 0;
       secondLine!.style.maxHeight = `${lineHeight * reveal}px`;
       secondLine!.style.opacity = String(reveal);
@@ -173,7 +182,7 @@ export function WordIntro({ title, subtitle }: { title: string; subtitle: string
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.fillStyle = '#030405'; ctx.fillRect(0, 0, width, height);
       const morph = smooth((progress - .27) / .38);
-      const settle = smooth((progress - .69) / .24);
+      const settle = smooth((progress - .65) / .15);
       const earthSlot = earthSlotRef.current?.getBoundingClientRect();
       const targetX = earthSlot ? earthSlot.left + earthSlot.width / 2 : width / 2;
       let glyphRadius = (earthSlot?.height ?? 60) * .43;

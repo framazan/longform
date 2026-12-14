@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Stage } from './story/Stage';
 import { WordIntro } from './story/WordIntro';
@@ -14,6 +14,49 @@ const PushDemo = lazy(() => import('./story/PushDemo'));
 
 function Copy({ paragraphs }: { paragraphs: string[] }) {
   return <div className="copy">{paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>;
+}
+
+function StoryVideo() {
+  const [paused, setPaused] = useState(true);
+  return <div className="story-video-wrap genie-demo-video-wrap">
+    <video
+      className="story-video"
+      src="/genie4__demo__watermelon__UI-no-disclaimer__16x9__261027.webm"
+      autoPlay
+      muted
+      loop
+      playsInline
+      onClick={(event) => {
+        const video = event.currentTarget;
+        if (video.paused) void video.play();
+        else video.pause();
+      }}
+      onPlay={() => setPaused(false)}
+      onPause={() => setPaused(true)}
+      aria-label="DeepMind Genie watermelon demo; click to pause or play"
+    />
+    {paused && <button
+      type="button"
+      className="story-video-play"
+      aria-label="Play video"
+      onClick={(event) => {
+        const video = event.currentTarget.previousElementSibling as HTMLVideoElement | null;
+        if (video) void video.play();
+      }}
+    ><span aria-hidden="true" /></button>}
+  </div>;
+}
+
+function GenieScene() {
+  return <Chapter id="genie" name="A World That Changes as You Move">
+    <section className="genie-section" data-scroll-scene>
+      <div className="genie-section-copy"><Copy paragraphs={story.genie.slice(0, 3)} /></div>
+      <div className="genie-section-footage"><GenieFootage /></div>
+      <div className="genie-section-copy genie-section-conclusion"><Copy paragraphs={[story.genie[3]]} /></div>
+      <StoryVideo />
+      <div className="genie-section-copy genie-section-afterword"><Copy paragraphs={[story.genie[4]]} /></div>
+    </section>
+  </Chapter>;
 }
 
 function Chapter({ id, name, children, className = '' }: {
@@ -75,7 +118,7 @@ export function App() {
         </div>
       </Chapter>
 
-      <StoryScene scene="genie" name="A World That Changes as You Move" visual={<GenieFootage />} paragraphs={story.genie} beats={[1, 1, 1, 1, 2]} className="media-scene" />
+      <GenieScene />
 
       <StoryScene scene="language" name="Advice and Action" description="A cup approaches the edge. Three possible reaches lead to different contacts, and one gripper closes around the cup." paragraphs={story.language} beats={[1, 1, 1, 1]} />
 
