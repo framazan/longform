@@ -6,17 +6,19 @@ import { JepaDiagram } from './story/JepaDiagram';
 import { Expectation } from './story/Expectation';
 import { WordIntro } from './story/WordIntro';
 import { deck, title } from './story/copy';
+import { hasSlideText, slideText } from './story/slideText';
 import './story/story.css';
 import './slides.css';
 
 const PushDemo = lazy(() => import('./story/PushDemo'));
 const Cabin = lazy(() => import('./story/Cabin'));
 
-type Slide = { id: string; visual: ReactNode; className?: string };
+type VisualSlide = { id: keyof typeof slideText; visual: ReactNode; className?: string };
+type Slide = VisualSlide | { id: string; text: string };
 
 export function Slides() {
   const [current, setCurrent] = useState(0);
-  const slides: Slide[] = [
+  const visuals: VisualSlide[] = [
     { id: 'title', className: 'slides-title-slide', visual: <WordIntro title={title} subtitle={deck} holdAtEnd showSubtitle={false} /> },
     { id: 'room', className: 'slides-room', visual: <Suspense fallback={<div className="cabin-image" />}><Cabin /></Suspense> },
     { id: 'river', visual: <GenieBoatFootage /> },
@@ -26,6 +28,12 @@ export function Slides() {
     { id: 'expectation', visual: <Expectation /> },
     { id: 'push', visual: <Suspense fallback={<div className="push-board" />}><PushDemo /></Suspense> },
   ];
+  const slides: Slide[] = visuals.flatMap((visual) => {
+    const copy = slideText[visual.id];
+    const before: Slide[] = hasSlideText(copy.before) ? [{ id: `${visual.id}-before`, text: copy.before }] : [];
+    const after: Slide[] = hasSlideText(copy.after) ? [{ id: `${visual.id}-after`, text: copy.after }] : [];
+    return [...before, visual, ...after];
+  });
 
   const goTo = useCallback((index: number) => {
     const next = Math.max(0, Math.min(slides.length - 1, index));
@@ -46,8 +54,8 @@ export function Slides() {
   return <main className="slides-page">
     <button className="slides-hit slides-hit-left" aria-label="Previous slide" onClick={() => goTo(current - 1)} disabled={current === 0} />
     <button className="slides-hit slides-hit-right" aria-label="Next slide" onClick={() => goTo(current + 1)} disabled={current === slides.length - 1} />
-    {slides.map((slide, index) => index === current && <section key={slide.id} className={`slides-slide ${slide.className ?? ''}`} data-scroll-scene aria-label={`Slide ${index + 1}`}>
-      {slide.id === 'title' ? slide.visual : slide.id === 'room' ? <div className="slides-cabin-scroll cabin-scroll-zone" data-scroll-scene>
+    {slides.map((slide, index) => index === current && <section key={slide.id} className={`slides-slide ${'text' in slide ? 'slides-text-slide' : slide.className ?? ''}`} data-scroll-scene aria-label={`Slide ${index + 1}`}>
+      {'text' in slide ? <div className="slides-text-content">{slide.text}</div> : slide.id === 'title' ? slide.visual : slide.id === 'room' ? <div className="slides-cabin-scroll cabin-scroll-zone" data-scroll-scene>
         <div className="cabin-stage">{slide.visual}</div>
       </div> : slide.id === 'genie-footage' ? <div className="slides-genie-flow">{slide.visual}</div> : <>
         <div className="slides-sticky"><div className="slides-visual">{slide.visual}</div></div>

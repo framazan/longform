@@ -2,7 +2,7 @@ import { useEffect, useState, type RefObject } from 'react';
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
-export function useScrollProgress(ref: RefObject<HTMLElement>, still: number, scrollThrough = false) {
+export function useScrollProgress(ref: RefObject<HTMLElement>, still: number, scrollThrough = false, fromInitialPosition: boolean | number = false) {
   const [progress, setProgress] = useState(0);
   useEffect(() => {
     const stage = ref.current;
@@ -19,7 +19,10 @@ export function useScrollProgress(ref: RefObject<HTMLElement>, still: number, sc
       const stickyHeight = stage.closest<HTMLElement>('.sticky-illustration')?.offsetHeight ?? innerHeight;
       const start = scrollThrough ? innerHeight : innerHeight * .16;
       const range = scrollThrough ? height + innerHeight : height - stickyHeight * .78;
-      const value = preference.matches ? still : clamp((start - top) / Math.max(1, range));
+      const initialDistance = typeof fromInitialPosition === 'number' ? innerHeight * fromInitialPosition : height;
+      const value = preference.matches ? still : fromInitialPosition
+        ? clamp(-top / Math.max(1, initialDistance))
+        : clamp((start - top) / Math.max(1, range));
       setProgress(Math.round(value * 500) / 500);
     }
 
@@ -45,7 +48,7 @@ export function useScrollProgress(ref: RefObject<HTMLElement>, still: number, sc
       preference.removeEventListener('change', schedule);
       cancelAnimationFrame(frame);
     };
-  }, [ref, still, scrollThrough]);
+  }, [ref, still, scrollThrough, fromInitialPosition]);
   return progress;
 }
 

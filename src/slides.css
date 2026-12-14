@@ -6,6 +6,8 @@
 .slides-visual .stage-canvas { width: 100%; height: 100%; }
 .slides-scroll-space { height: 90svh; pointer-events: none; }
 .slides-title-slide { height: auto; min-height: 0; }
+.slides-text-slide { height: 100svh; min-height: 100svh; display: flex; align-items: center; padding: clamp(32px, 10vw, 160px); }
+.slides-text-content { width: min(100%, 16ch); color: var(--text); font-size: clamp(2.4rem, 6.2vw, 6.4rem); line-height: 1.08; letter-spacing: -.035em; text-align: left; text-wrap: pretty; white-space: pre-wrap; }
 .slides-room { height: 300svh; min-height: 0; }
 .slides-cabin-scroll { height: 300svh; }
 .slides-room .cabin-stage { position: sticky; top: 0; height: 100svh; }
@@ -16,14 +18,18 @@
 .slides-hit-left { left: 0; }
 .slides-hit-right { right: 0; }
 .slides-hit-right:hover:not(:disabled) { background: linear-gradient(270deg, #ffffff08, transparent); }
-.slides-genie-footage { height: 330svh; }
+.slides-genie-footage { height: auto; min-height: 0; }
 .slides-genie-flow { width: min(100% - 16vw, 1120px); margin-inline: auto; }
 .slides-genie-flow .genie-later-reels { width: 100%; }
-.slides-genie-footage .genie-reel-step { height: 108svh; }
+.slides-genie-flow .genie-later-reels-slide { gap: 0; }
+.slides-genie-footage .genie-reel-step { height: 112svh; }
+.slides-genie-footage .genie-reel-step.genie-painter { height: 212svh; }
 .slides-genie-footage .genie-single { max-height: 74svh; }
 .slides-slide:has(.jepa-diagram) .slides-visual { width: min(100%, 1050px); }
 .slides-slide:has(.expectation) .slides-visual { width: min(100%, 1240px); }
 .slides-slide:has(.push-board) .slides-visual { width: min(100%, 1100px); }
+.slides-slide:has(.push-board) { height: 100svh; min-height: 100svh; }
+.slides-slide:has(.push-board) .slides-scroll-space { display: none; }
 .slides-visual .jepa-detail { display: none; }
 .slides-visual .technical-credit { display: none; }
 .slides-hit:focus-visible { outline: 2px solid #b7dff2; outline-offset: -5px; }
@@ -34,9 +40,9 @@
   .slides-visual { height: 72svh; }
   .slides-scroll-space { height: 70svh; }
   .slides-hit { width: 12vw; min-width: 42px; }
-  .slides-genie-footage { height: 280svh; }
   .slides-room { height: 260svh; }
   .slides-cabin-scroll { height: 260svh; }
   .slides-genie-flow { width: calc(100% - 24vw); }
-  .slides-genie-footage .genie-reel-step { height: 93svh; }
+  .slides-genie-footage .genie-reel-step { height: 112svh; }
+  .slides-genie-footage .genie-reel-step.genie-painter { height: 212svh; }
 }
