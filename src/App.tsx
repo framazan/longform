@@ -8,6 +8,7 @@ import { Expectation } from './story/Expectation';
 import { GenieBoatFootage, GenieLaterFootage } from './story/GenieFootage';
 import { JepaDiagram } from './story/JepaDiagram';
 import './story/story.css';
+import watermelonVideoUrl from '../genie4__demo__watermelon__UI-no-disclaimer__16x9__261027.webm?url';
 
 const Cabin = lazy(() => import('./story/Cabin'));
 const PushDemo = lazy(() => import('./story/PushDemo'));
@@ -21,7 +22,7 @@ function StoryVideo() {
   return <div className="story-video-wrap genie-demo-video-wrap">
     <video
       className="story-video"
-      src="/genie4__demo__watermelon__UI-no-disclaimer__16x9__261027.webm"
+      src={watermelonVideoUrl}
       autoPlay
       muted
       loop

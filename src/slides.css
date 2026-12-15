@@ -1,6 +1,6 @@
 .slides-page { position: relative; overflow: clip; background: #030405; }
 .slides-slide { position: relative; height: 190svh; min-height: 1100px; scroll-margin-top: 0; }
-.slides-sticky { position: sticky; top: 0; z-index: 1; height: 100svh; min-height: 520px; display: grid; place-items: center; padding: 7svh 8vw; }
+.slides-sticky { position: sticky; top: 0; z-index: 1; box-sizing: border-box; height: 100svh; min-height: 100svh; display: grid; place-items: center; padding: 7svh 8vw; }
 .slides-visual { width: min(100%, 1480px); height: min(82svh, 860px); display: grid; place-items: center; }
 .slides-visual > * { width: 100%; max-height: 100%; }
 .slides-visual .stage-canvas { width: 100%; height: 100%; }
@@ -10,6 +10,14 @@
 .slides-text-content { width: min(100%, 16ch); color: var(--text); font-size: clamp(2.4rem, 6.2vw, 6.4rem); line-height: 1.08; letter-spacing: -.035em; text-align: left; text-wrap: pretty; white-space: pre-wrap; }
 .slides-image-slide { height: 100svh; min-height: 100svh; display: grid; place-items: center; padding: 5svh 6vw; }
 .slides-final-image { display: block; width: 100%; height: 100%; object-fit: contain; filter: invert(1); }
+.slides-marble-video { display: block; width: 100%; max-height: 100%; object-fit: contain; }
+.slides-marble-video-slide { box-sizing: border-box; height: 100svh; min-height: 100svh; display: grid; place-items: center; padding: 0 6vw; overflow: hidden; }
+.slides-marble-stage { display: grid; place-items: center; width: 100%; height: 100%; }
+.slides-marble-video-wrap { position: relative; display: grid; place-items: center; width: 100%; height: 100%; }
+.slides-marble-video { display: block; width: 100%; max-height: 100%; object-fit: contain; cursor: pointer; }
+.slides-marble-video-play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; background: #0002; cursor: pointer; }
+.slides-marble-video-play span { width: 0; height: 0; margin-left: 8px; border-top: 26px solid transparent; border-bottom: 26px solid transparent; border-left: 39px solid white; filter: drop-shadow(0 1px 4px #0009); }
+.slides-marble-video-play:focus-visible { outline: 2px solid #b7dff2; outline-offset: -5px; }
 .slides-room { height: 300svh; min-height: 0; }
 .slides-cabin-scroll { height: 300svh; }
 .slides-room .cabin-stage { position: sticky; top: 0; height: 100svh; }
@@ -29,17 +37,19 @@
 .slides-genie-footage .genie-single { max-height: 74svh; }
 .slides-slide:has(.jepa-diagram) .slides-visual { width: min(100%, 1050px); }
 .slides-slide:has(.expectation) .slides-visual { width: min(100%, 1240px); }
-.slides-slide:has(.push-board) .slides-sticky { padding: 2svh 5vw; }
-.slides-slide:has(.push-board) .slides-visual { width: min(100%, 900px); height: auto; }
-.slides-slide:has(.push-board) { height: 100svh; min-height: 100svh; }
-.slides-slide:has(.push-board) .slides-scroll-space { display: none; }
+.slides-push { height: 100svh; min-height: 100svh; }
+.slides-push .slides-sticky { box-sizing: border-box; height: 100svh; min-height: 0; padding: 2svh 5vw; }
+.slides-push .slides-visual { width: min(900px, 100%); height: auto; }
+.slides-push .slides-visual > * { width: 100%; max-height: none; }
+.slides-push .push-board { width: 100%; height: auto; aspect-ratio: 16 / 9.7; }
+.slides-push .slides-scroll-space { display: none; }
 .slides-visual .jepa-detail { display: none; }
 .slides-visual .technical-credit { display: none; }
 .slides-hit:focus-visible { outline: 2px solid #b7dff2; outline-offset: -5px; }
 
 @media (max-width: 760px) {
   .slides-slide { height: 170svh; min-height: 900px; }
-  .slides-sticky { min-height: 440px; padding: 7svh 3vw; }
+  .slides-sticky { min-height: 100svh; padding: 7svh 3vw; }
   .slides-visual { height: 72svh; }
   .slides-scroll-space { height: 70svh; }
   .slides-hit { width: 12vw; min-width: 42px; }

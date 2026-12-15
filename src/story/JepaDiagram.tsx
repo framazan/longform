@@ -52,8 +52,8 @@ export function JepaDiagram() {
     <div className="jepa-board">
       <svg aria-hidden="true" className="jepa-edges" viewBox="0 0 100 100" preserveAspectRatio="none">
         <defs>
-          <marker id="jepa-arrow" viewBox="0 0 8 8" markerWidth="3" markerHeight="3" refX="7" refY="4" orient="auto-start-reverse">
-            <path d="M 0 0 L 7 4 L 0 8 Z" className="jepa-arrow" />
+          <marker id="jepa-arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 Z" className="jepa-arrow" />
           </marker>
         </defs>
         {edges.map(([from, to]) => {

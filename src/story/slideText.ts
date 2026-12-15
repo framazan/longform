@@ -7,6 +7,7 @@ export const slideText = {
   room: { before: placeholder, after: placeholder },
   river: { before: placeholder, after: placeholder },
   'genie-footage': { before: placeholder, after: placeholder },
+  'marble-video': { before: placeholder, after: placeholder },
   language: { before: placeholder, after: placeholder },
   jepa: { before: placeholder, after: placeholder },
   expectation: { before: placeholder, after: placeholder },
